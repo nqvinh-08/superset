@@ -21,6 +21,7 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { ExplorePageState } from 'src/explore/types';
 import 'dayjs/locale/en';
+import 'dayjs/locale/vi';
 import 'dayjs/locale/fr';
 import 'dayjs/locale/es';
 import 'dayjs/locale/it';
@@ -42,6 +43,7 @@ import { Locale } from 'antd/es/locale';
 
 export const LOCALE_MAPPING = {
   en: () => import('antd/locale/en_US'),
+  vi: () => import('antd/locale/vi_VN'),
   fr: () => import('antd/locale/fr_FR'),
   es: () => import('antd/locale/es_ES'),
   it: () => import('antd/locale/it_IT'),
