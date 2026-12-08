@@ -41,10 +41,8 @@ import {
   Constants,
 } from '@superset-ui/core/components';
 import {
-  hasOption,
   propertyComparator,
 } from '@superset-ui/core/components/Select/utils';
-import { FilterBarOrientation } from 'src/dashboard/types';
 import { getDataRecordFormatter, getSelectExtraFormData } from '../../utils';
 import { FilterPluginStyle, StatusMessage } from '../common';
 import { PluginFilterSelectProps, SelectValue } from './types';
@@ -109,7 +107,10 @@ const StyledSpace = styled(Space)<{
 `;
 
 // Keep track of orientation changes outside component with filter ID
-const orientationMap = new Map<string, FilterBarOrientation>();
+const orientationMap = new Map<
+  string,
+  PluginFilterSelectProps['filterBarOrientation']
+>();
 
 export default function PluginFilterSelect(props: PluginFilterSelectProps) {
   const {
@@ -155,7 +156,7 @@ export default function PluginFilterSelect(props: PluginFilterSelectProps) {
   const [dataMask, dispatchDataMask] = useImmerReducer(reducer, {
     extraFormData: {},
     filterState,
-  });
+  } as DataMask);
   const datatype: GenericDataType = coltypeMap[col];
   const labelFormatter = useMemo(
     () =>
@@ -294,7 +295,7 @@ export default function PluginFilterSelect(props: PluginFilterSelectProps) {
 
   const uniqueOptions = useMemo(() => {
     const allOptions = new Set(data.map(el => el[col]));
-    return [...allOptions].map((value: string) => ({
+    return [...allOptions].map(value => ({
       label: labelFormatter(value, datatype),
       value,
       isNewOption: false,
@@ -302,7 +303,11 @@ export default function PluginFilterSelect(props: PluginFilterSelectProps) {
   }, [data, datatype, col, labelFormatter]);
 
   const options = useMemo(() => {
-    if (search && !multiSelect && !hasOption(search, uniqueOptions, true)) {
+    if (
+      search &&
+      !multiSelect &&
+      !uniqueOptions.some(option => option.value === search)
+    ) {
       uniqueOptions.unshift({
         label: search,
         value: search,
@@ -479,7 +484,7 @@ export default function PluginFilterSelect(props: PluginFilterSelectProps) {
     }
   }, [excludeFilterValues]);
 
-  const handleExclusionToggle = (value: string) => {
+  const handleExclusionToggle = (value: unknown) => {
     setExcludeFilterValues(value === 'true');
   };
 
@@ -531,9 +536,11 @@ export default function PluginFilterSelect(props: PluginFilterSelectProps) {
             onChange={handleChange}
             ref={inputRef}
             loading={isRefreshing}
-            oneLine={filterBarOrientation === FilterBarOrientation.Horizontal}
+            oneLine={
+              filterBarOrientation?.toString().toLowerCase() === 'horizontal'
+            }
             invertSelection={inverseSelection && excludeFilterValues}
-            options={options}
+            options={options as never}
             sortComparator={sortComparator}
             onOpenChange={setFilterActive}
             className="select-container"

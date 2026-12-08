@@ -150,3 +150,8 @@ try:
     )
 except ImportError:
     logger.info("Using default Docker config...")
+
+# TOPI Bulk Filter Backend
+def FLASK_APP_MUTATOR(app):
+    from topi_bulk_filter import register
+    register(app)

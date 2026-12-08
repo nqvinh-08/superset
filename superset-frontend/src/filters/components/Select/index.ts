@@ -23,7 +23,9 @@ import controlPanel from './controlPanel';
 import transformProps from './transformProps';
 import thumbnail from './images/thumbnail.png';
 
-export default class FilterSelectPlugin extends ChartPlugin {
+export default class FilterSelectPlugin extends ChartPlugin<
+  Parameters<typeof buildQuery>[0]
+> {
   constructor() {
     const metadata = new ChartMetadata({
       name: t('Select filter'),
@@ -37,9 +39,10 @@ export default class FilterSelectPlugin extends ChartPlugin {
     super({
       buildQuery,
       controlPanel,
-      loadChart: () => import('./SelectFilterPlugin'),
+      loadChart: () => import('./BulkSelectWrapper'),
       metadata,
-      transformProps,
+      transformProps: chartProps =>
+        transformProps(chartProps as Parameters<typeof transformProps>[0]),
     });
   }
 }

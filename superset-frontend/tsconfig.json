@@ -42,8 +42,7 @@
 
     /* Completeness */
     "skipLibCheck": true,
-
-    "baseUrl": ".",
+    "baseUrl": "./",
     "paths": {
       "@storybook-shared": ["./.storybook/shared"],
       "@superset-ui/core": ["./packages/superset-ui-core/src"],
